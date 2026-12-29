@@ -23,7 +23,9 @@ try{
    await p.locator('[data-letter="'+l+'"]').click();assert.match(await p.locator('#pose-caption').innerText(),new RegExp(l+' · 21'));
  }
  await p.locator('#yaw').focus();await p.keyboard.press('ArrowRight');assert.equal(await p.inputValue('#yaw'),'1');
- await p.click('#start');assert.match(await p.locator('#camera-status').innerText(),/WebAssembly is unavailable/);
+ await p.click('#start');
+ await p.waitForFunction(()=>document.querySelector('#camera-status').textContent.includes('WebAssembly is unavailable'));
+ assert.match(await p.locator('#camera-status').innerText(),/WebAssembly is unavailable/);
  console.log('48 recorded sample views, 26 selectable poses, keyboard rotation, no-WASM message, four viewport widths passed');
  await c.close();
  const ctx=await b.newContext({permissions:['camera']});
