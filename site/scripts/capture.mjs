@@ -76,9 +76,13 @@ await withBrowser(
         const dest = join(dir, path);
         const density = path.endsWith('-phone.webp') || path.endsWith('tall.webp') ? 2 : 1;
         await sharp(await frame(t)).resize(w*density,h*density).toFile(dest);
+        // Keep the existing direct addresses for film frames and the social image current.
+        const alias = path.endsWith('/og.png') ? 'og.png' : path.replace('/refined/', '/');
+        await copyFile(dest, join(dir, alias));
         if (dir === resolve('public')) {
           await mkdir('dist/film/refined', { recursive: true });
           await copyFile(dest, join('dist', path));
+          await copyFile(dest, join('dist', alias));
         }
       }
       for (const c of film.chapters) {

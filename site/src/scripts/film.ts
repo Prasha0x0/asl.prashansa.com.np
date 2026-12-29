@@ -70,6 +70,7 @@ function updateCopy() {
   if (current !== i) {
     current = i;
     cues.forEach((cue, j) => (cue.hidden = j !== i));
+    root.querySelector<HTMLElement>('.answer-share')!.hidden = chapters[i].id !== 'answer';
     label.textContent = chapters[i].label;
     heading.forEach((el,j) => el.textContent=titles[i][j]);
     const layer = i-3;
@@ -87,12 +88,14 @@ function updateCopy() {
     const blend = reduced.matches ? 0 : Math.max(0, 1 - (end - time) / fade);
     const posterTime = phone.matches ? config.film.poster.tall : config.film.poster.wide;
     for (const [j, img] of Array.from(stills.querySelectorAll('img')).entries()) {
-      if ((j === i || j === next) && !img.hasAttribute('src'))
-        img.src = '/film/refined/' + img.dataset.chapter + (phone.matches ? '-phone' : '') + '.webp';
       const poster = j === 0 && posterTime === chapters[0].still;
+      // The responsive poster already supplies A. Preload the next distinct frame
+      // shortly before its dissolve, leaving the initial paint free of hidden images.
+      if (!poster && (j === i || (j === next && end - time < 1)) && !img.hasAttribute('src'))
+        img.src = '/film/refined/' + img.dataset.chapter + (phone.matches ? '-phone' : '') + '.webp';
       let opacity = 0;
       if (!poster) {
-        if (j === i) opacity = next === 0 && posterTime === 0 ? 1 - blend : 1;
+        if (j === i) opacity = next === 0 && posterTime === chapters[0].still ? 1 - blend : 1;
         else if (j === next) opacity = blend;
       }
       const level = String(Math.round(opacity * 1000) / 1000);

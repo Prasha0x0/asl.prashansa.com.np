@@ -157,6 +157,14 @@ start.onclick=async()=>{
   film.clear();$('film-poster').hidden=true;$('film-caption').textContent='Waiting for a hand';liveRun=run;controls();
   $('camera-status').textContent='Loading the reader and hand detector…';
   try{
+    let permission;
+    try{
+      permission=await navigator.permissions?.query({name:'camera'});
+    }catch{
+      // Some browsers do not expose camera permission through this API.
+    }
+    if(run!==liveRun)return;
+    if(permission?.state==='denied')throw new DOMException('','NotAllowedError');
     if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera access is unavailable here. Use HTTPS and a browser with a camera.');
     if(!globalThis.WebAssembly)throw Error('WebAssembly is unavailable. Choose a sample to see its recorded reading.');
     await Promise.all([loadReader(),document.fonts.ready,...Array.from(document.images,img=>img.decode().catch(()=>{}))]);if(run!==liveRun)return;

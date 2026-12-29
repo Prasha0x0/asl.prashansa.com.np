@@ -22,6 +22,7 @@ for(const file of ['ort.wasm.min.mjs','ort-wasm-simd-threaded.mjs','ort-wasm-sim
 for(const file of ['vision_bundle.mjs','wasm/vision_wasm_internal.js','wasm/vision_wasm_internal.wasm','wasm/vision_wasm_nosimd_internal.js','wasm/vision_wasm_nosimd_internal.wasm']){
   await copyFile(join(mp,file),join(dest,'vendor',file.split('/').at(-1)));
 }
+await copyFile(join(site,'src/scene/hand-tone.mjs'),join(dest,'hand-tone.mjs'));
 await copyFile(join(site,'src/scene/mounts.mjs'),join(dest,'mounts.mjs'));
 await copyFile(join(site,'hand-crop.mjs'),join(dest,'landmark-crop.mjs'));
 

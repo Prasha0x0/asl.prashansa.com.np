@@ -29,9 +29,9 @@ export function frame(seconds) {
     input: ramp(t, 8.65, 10),
     block: blockStarts.map(start => ramp(t, start, start + .48)),
     pool: ramp(t, 16.95, 17.58),
-    bars: ramp(t, 18, 19.05),
+    recall: ramp(t, 17.85, 18.38),
+    lettering: ramp(t, 18.38, 19.65),
     answer: ramp(t, 19.25, 19.75),
-    release: ramp(t, 21, 21.55),
     gather: ramp(t, 21.2, 23.5),
     drift: t < 2 ? 1 - ramp(t, 0, 1.7) : ramp(t, 23.5, 24),
   };

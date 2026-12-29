@@ -38,7 +38,8 @@ button {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+.table-wrap:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
@@ -196,7 +197,6 @@ footer {
 @media print {
   .mast,
   footer,
-  .screen-only,
   .skip {
     display: none;
   }
@@ -253,6 +253,7 @@ footer a,.mast a {color:inherit}
 }
 @media print{
  @page{size:A4;margin:15mm 17mm}
+ .screen-only{display:none}
  .editorial p{margin:.55em 0}
  .editorial figure{margin:1em 0}
  .editorial .ledger{font-size:10pt}

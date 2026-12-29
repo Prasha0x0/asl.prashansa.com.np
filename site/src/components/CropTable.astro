@@ -1,5 +1,5 @@
 ---
 import {checkpoints,percent} from '../data/evidence';
 ---
-<div class="table-wrap"><table class="ledger"><caption>51 letter crops from my photos. A digit counts as a miss.</caption><thead><tr><th>Weights</th><th>First choice</th><th>95% Wilson interval</th><th>In top three</th><th>Digit errors</th></tr></thead>
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="crop-table-caption"><table class="ledger"><caption id="crop-table-caption">51 letter crops from my photos. A digit counts as a miss.</caption><thead><tr><th>Weights</th><th>First choice</th><th>95% Wilson interval</th><th>In top three</th><th>Digit errors</th></tr></thead>
 <tbody>{checkpoints.map(({name,result:r})=><tr><th scope="row">{name}</th><td>{r.top1}/{r.n}</td><td>{percent(r.top1_ci95[0])} to {percent(r.top1_ci95[1])}</td><td>{r.top3}/{r.n}</td><td>{r.wrong_digit}</td></tr>)}</tbody></table></div>

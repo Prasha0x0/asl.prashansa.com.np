@@ -4,7 +4,7 @@ const domain = 'asl.prashansa.com.np';
 const repo = 'https://github.com/Prasha0x0/' + domain;
 /** @type {Array<[string, number, number, string, string, string, string]>} */
 const storyboard = [
-  ['a',0,1.7,'A','The curled thumb','A small network reads handshapes in your browser. Your picture stays on your device.','I matched points between three diffuse-light photographs of one hand. The points keep their photographed colours. Their shallow depth is an illustration.'],
+  ['a',0,1.7,'A','The curled thumb','A small network reads handshapes in your browser. Your picture stays on your device.','I matched points between three diffuse-light photographs of one hand. I soften the shadows to a warm brown for the film. Their shallow depth is an illustration.'],
   ['s',2.65,4.6,'S','A small shift','Watch the thumb cross the closed fingers.','The fingers stay curled. Moving the thumb changes the letter.'],
   ['l',5.3,7.6,'L','An open angle','The index finger rises and the thumb opens away from it.','Each point travels to a fixed partner in the next photograph.'],
   ['input',8,10.3,'Input','Into the square','The L settles into the square the network reads.','I resize the crop to 128 × 128 RGB pixels and normalise each colour channel.'],
@@ -12,9 +12,9 @@ const storyboard = [
   ['two',blockStarts[1],13.95,'Block 2','Neighbourhoods','Smaller maps combine nearby details.','Pooling halves the side of the map. The second block has 32 channels.'],
   ['three',blockStarts[2],15.2,'Block 3','Parts of a hand','Bright patches now span more of the hand.','This block has 64 channels, each 32 pixels across before pooling.'],
   ['four',blockStarts[3],16.35,'Block 4','A last look','The last maps use a coarser grid.','Each of the 128 channels has a 16 × 16 response before averaging.'],
-  ['means',17,17.7,'Means','One value per map','Each square holds the average response of one channel.','The classifier combines all 128 values to score each of the 36 possible classes. These raw scores, called logits, are turned into probabilities. The moving squares illustrate that change of representation.'],
-  ['answer',19.25,20.3,'Answer','The winning letter','L takes nearly all the probability on this crop.','The bars use one linear probability scale. The short marks below the baseline locate the other classes. This hand was in the fine-tuning data.'],
-  ['return',21,22.5,'Return','Back to A','The scores loosen into points and the hand closes again.','The last frame leads back to the first.'],
+  ['means',17,17.7,'Means','One value per map','Each square holds the average response of one channel.','The classifier combines all 128 values to score each of the 36 possible classes. These raw scores, called logits, are turned into probabilities.'],
+  ['answer',19.25,20.3,'Answer','The winning letter','L takes nearly all the probability on this crop.','The points from the hand gather into the printed letter. The percentage is the model’s share for this one crop. This hand was in the fine-tuning data.'],
+  ['return',21,22.5,'Return','Back to A','The stem of the L loosens and its points curl back into a hand.','The last frame leads back to the first.'],
 ];
 const chapters = storyboard.map(([id,start,still,label,title,detail,reading]) => ({id,start,still,label,title,detail,reading}));
 export default {

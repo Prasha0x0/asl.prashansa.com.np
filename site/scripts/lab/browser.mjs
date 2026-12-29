@@ -71,11 +71,31 @@ try{
   }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(await page.evaluate(()=>window.cspErrors),[]);
   await ctx.close();
+  const blockedContext=await browser.newContext();
+  const blockedPage=await blockedContext.newPage();
+  const cdp=await blockedContext.newCDPSession(blockedPage);
+  const {targetInfo:{browserContextId}}=await cdp.send('Target.getTargetInfo');
+  await cdp.send('Browser.setPermission',{
+    browserContextId,origin:new URL(url).origin,permission:{name:'camera'},setting:'denied',
+  });
+  const blockedRequests=[];
+  blockedPage.on('request',request=>blockedRequests.push(new URL(request.url()).pathname));
+  await blockedPage.goto(url);
+  assert.equal(await blockedPage.evaluate(async()=>(await navigator.permissions.query({name:'camera'})).state),'denied');
+  await blockedPage.locator('#start').press('Enter');
+  await blockedPage.waitForFunction(()=>document.querySelector('#camera-status').textContent.includes('Camera permission was declined.'));
+  assert.deepEqual(blockedRequests.filter(path=>/\/vendor\/|\.(onnx|task)$/.test(path)),[]);
+  await blockedPage.locator('[data-sample="2"]').press('Enter');
+  await blockedPage.waitForFunction(()=>document.querySelector('#sample-status').textContent.startsWith('Computed here'));
+  await blockedContext.close();
   for(const mode of ['denied','absent','no-wasm']){
     const c=await browser.newContext(),p=await c.newPage();
     await p.addInitScript(mode=>{
       if(mode==='no-wasm')Object.defineProperty(window,'WebAssembly',{value:undefined});
-      else Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async()=>{throw new DOMException('',mode==='denied'?'NotAllowedError':'NotFoundError');}});
+      else {
+        if(mode==='denied')Object.defineProperty(navigator.permissions,'query',{value:async()=>{throw new TypeError('Unsupported permission');}});
+        Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async()=>{throw new DOMException('',mode==='denied'?'NotAllowedError':'NotFoundError');}});
+      }
     },mode);
     await p.goto(url);await p.locator('#start').click();
     await p.waitForFunction(()=>/declined|No camera|WebAssembly is unavailable/.test(document.querySelector('#camera-status').textContent),null,{timeout:90000});

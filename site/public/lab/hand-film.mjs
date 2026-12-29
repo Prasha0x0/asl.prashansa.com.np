@@ -1,3 +1,4 @@
+import {handTone} from './hand-tone.mjs';
 import {mounts} from './mounts.mjs';
 
 // Pack every channel while its ONNX tensor is still alive. Each tile has its own scale.
@@ -98,7 +99,7 @@ export function handFilm($){
         const i=(y*128+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
         if(Math.max(r,g,b)<23)continue;
         points.push({x:(x-64)*2.4,y:(y-64)*2.4,
-          depth:42*Math.max(0,1-Math.hypot(x-64,y-64)/90),color:'rgb('+r+','+g+','+b+')'});
+          depth:42*Math.max(0,1-Math.hypot(x-64,y-64)/90),color:'rgb('+handTone(r,g,b).join(',')+')'});
       }
       shot={crop,points,result,name};time=0;canvas.hidden=false;$('film-poster').hidden=true;
       play.disabled=slider.disabled=false;draw();

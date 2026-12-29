@@ -1,3 +1,4 @@
+import {handTone} from './hand-tone.mjs';
 import * as THREE from 'three';
 
 // A thin photographic surface closes the gaps between samples when a gesture settles.
@@ -14,7 +15,13 @@ export function heldSurface(data,index) {
   geometry.setAttribute('relief',new THREE.BufferAttribute(relief,1));
   const image=data.images[index+5], canvas=document.createElement('canvas');
   canvas.width=image.width;canvas.height=image.height;
-  canvas.getContext('2d').drawImage(image,0,0);
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(image,0,0);
+  const pixels=ctx.getImageData(0,0,image.width,image.height);
+  for(let i=0;i<pixels.data.length;i+=4){
+    pixels.data.set(handTone(pixels.data[i],pixels.data[i+1],pixels.data[i+2]),i);
+  }
+  ctx.putImageData(pixels,0,0);
   const photo=new THREE.CanvasTexture(canvas);
   const material=new THREE.ShaderMaterial({
     uniforms:{texel:{value:new THREE.Vector2(1/image.width,1/image.height)},photo:{value:photo},angle:{value:0},strength:{value:0}},
@@ -28,7 +35,6 @@ export function heldSurface(data,index) {
         for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)
           edge=min(edge,texture2D(photo,address+vec2(x,y)*texel*1.5).a);
         if(edge<.12)discard;
-        if(skin.g>max(skin.r,skin.b))skin.g=min(skin.g,.52*(skin.r+skin.b));
         float shade=.93+.11*sin(3.14159*address.x+angle);
         gl_FragColor=vec4(skin.rgb*shade,edge*strength*.91);}`
   });

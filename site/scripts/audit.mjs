@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -198,6 +198,12 @@ if (parts.includes('lighthouse')) {
               const pose = page.locator('.film-art .pose-label');
               assert.equal(await pose.textContent(), 'A');
               assert.ok(await pose.isVisible());
+              await page.evaluate(() => window.__film.seek(20));
+              const manifest = JSON.parse(await readFile('src/scene/assets/film.json', 'utf8'));
+              const expectedShare = (100 * Math.max(...manifest.probabilities)).toFixed(2) + '%';
+              assert.match(await page.locator('.film-cue:visible').innerText(), /fine-tuning data/);
+              const share = page.locator('.answer-share:visible span');
+              assert.equal(await share.innerText(), expectedShare);
               await page.evaluate(() => window.__film.seek(11.8));
               const block = page.locator('.film-art .block-label');
               assert.match(await block.textContent(), /Block 1.*16 channels/);
@@ -220,11 +226,18 @@ if (parts.includes('lighthouse')) {
               const p = await plain.newPage();
               await p.goto(origin + route);
               assert.ok(await p.locator('main h1').textContent());
-              if (route === '/')
+              if (route === '/') {
+                await p.locator('#film-transcript > summary').click();
+                await p.getByText('All 36 class probabilities', {exact:true}).click();
+                const manifest = JSON.parse(await readFile('src/scene/assets/film.json', 'utf8'));
+                const rows = await p.locator('#film-transcript tbody tr').allTextContents();
+                assert.deepEqual(rows.sort(), manifest.classes.map((c,i) =>
+                  c.toUpperCase() + manifest.probabilities[i]).sort());
                 assert.equal(
                   await p.locator('.transcript section').count(),
                   config.film.chapters.length,
                 );
+              }
             } finally {
               await plain.close();
             }

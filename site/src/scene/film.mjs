@@ -1,8 +1,10 @@
 import * as THREE from 'three';
+import {letterPositions} from './letter.mjs';
+import {handTone} from './hand-tone.mjs';
 import {heldSurface} from './skin.mjs';
 import {featureWall} from './wall.mjs';
 import { frame } from './timeline.mjs';
-import { inputPlate, pooledPlate, scoresPlate } from './plates.mjs';
+import { inputPlate, pooledPlate } from './plates.mjs';
 
 const urls = import.meta.glob('./assets/*', { eager: true, query: '?url', import: 'default' });
 
@@ -12,6 +14,7 @@ export async function loadFilmData() {
     if (!response.ok) throw new Error('Film asset unavailable: ' + name);
     return response;
   }
+  await document.fonts.load('450 248px Newsreader', 'L');
   const bitmaps = ['input.png', ...[1, 2, 3, 4].map(i => 'block-' + i + '.png'), ...['a','s','l'].map(c=>'surface-'+c+'.webp')];
   const [info, bytes, images] = await Promise.all([
     fetchAsset('film.json').then(r => r.json()),
@@ -22,32 +25,28 @@ export async function loadFilmData() {
 }
 
 const vertexShader = `
-attribute vec3 poseS, poseL, colorA, colorS, colorL, chart;
-uniform float asMix, slMix, frontMix, turn, scatter, returning, gather, pointSize;
+attribute vec3 poseS, poseL, colorA, colorS, colorL, glyph;
+uniform float asMix, slMix, frontMix, turn, scatter, lettering, gather, pointSize;
 varying float edgeFade;
 varying vec3 tint;
 float noise(float x) { return fract(sin(x) * 43758.5453); }
 void main() {
   vec3 pose = mix(mix(position, poseS, asMix), poseL, slMix);
   vec3 color = mix(mix(colorA, colorS, asMix), colorL, slMix);
-  pose = mix(pose, position, returning);
+  pose = mix(pose, position, gather);
   edgeFade = smoothstep(.016,.042,pose.z);
-  color = mix(color, colorA, returning);
+  color = mix(color, colorA, gather);
   float seed = float(gl_VertexID) + 1.;
   float loose = pow(noise(seed * .67), 4.);
   pose.xy += scatter * loose * vec2(noise(seed * .43) - .5, noise(seed * .73) - .5) * .47;
   float angle = turn * (1. - frontMix);
   float z = (.19 * pose.z - .065) * (1. - frontMix);
   vec2 hand = vec2(cos(angle) * pose.x + sin(angle) * z, pose.y + .025 * z);
-  float arc = sin(gather * 3.14159265);
-  vec2 flow = mix(chart.xy, hand, gather);
-  flow += arc * vec2(.12 * sin(seed * .23), .19 * sin(seed * .31));
-  vec2 xy = mix(hand, flow, returning);
-  float sideLight = .93 + .13 * pose.z + .075 * sin(angle) * pose.x;
-  color *= sideLight;
-  tint = mix(color, mix(vec3(.81,.76,.70), color, gather), returning);
+  vec2 xy = mix(hand, glyph.xy, lettering);
+  float sideLight = .96 + .07 * pose.z + .04 * sin(angle) * pose.x;
+  tint = mix(color * sideLight, color * .54 + vec3(.44,.36,.27), lettering);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(xy, 0., 1.);
-  gl_PointSize = max(1., pointSize * (.72 + .49 * noise(seed)) * mix(1., .63 + .37*gather, returning));
+  gl_PointSize = max(1., pointSize * (.72 + .49 * noise(seed)) * mix(1., .52, lettering));
 }`;
 
 const fragmentShader = `
@@ -69,19 +68,14 @@ function cloudGeometry(data) {
       const j = (k * count + i) * 6;
       pos.set([.82 * (data.poses[j] / 65535 - .5), .82 * (.5 - data.poses[j+1] / 65535), data.poses[j+2] / 65535], i * 3);
       const [red,green,blue] = data.poses.subarray(j+3,j+6);
-      const spill = green > red && green > blue;
-      rgb.set([red / 255, (spill ? Math.min(green, (red+blue)*.52) : green) / 255, blue / 255], i * 3);
+      rgb.set(handTone(red, green, blue).map(value => value / 255), i * 3);
     }
     geometry.setAttribute(poseKey, new THREE.BufferAttribute(pos, 3));
     geometry.setAttribute(colorKey, new THREE.BufferAttribute(rgb, 3));
   }
-  const chart = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    const c = i % 36, u = (i * .61803399) % 1, v = (i * .41421356) % 1;
-    chart.set([(72 + c * 656 / 36 + u * 13) / 800 - .5,
-      .5 - (600 - v * 358 * data.info.probabilities[c]) / 800, 0], i * 3);
-  }
-  geometry.setAttribute('chart', new THREE.BufferAttribute(chart, 3));
+  const winner = data.info.probabilities.indexOf(Math.max(...data.info.probabilities));
+  const letter = data.info.classes[winner].toUpperCase();
+  geometry.setAttribute('glyph', new THREE.BufferAttribute(letterPositions(letter, geometry.getAttribute('poseL')), 3));
   return geometry;
 }
 
@@ -92,7 +86,7 @@ export function createScene(canvas, data) {
   camera.position.z = 2;
   const field = new THREE.Group();
   stage.add(field);
-  const uniforms = Object.fromEntries(['asMix','slMix','frontMix','turn','scatter','returning','gather','pointSize','opacity']
+  const uniforms = Object.fromEntries(['asMix','slMix','frontMix','turn','scatter','lettering','gather','pointSize','opacity']
     .map(name => [name, {value: 0}]));
   const cloud = new THREE.Points(cloudGeometry(data), new THREE.ShaderMaterial({
     vertexShader, fragmentShader, uniforms, depthTest: false, depthWrite: false, transparent: true,
@@ -103,7 +97,7 @@ export function createScene(canvas, data) {
   field.add(...skins);
   const plane = new THREE.PlaneGeometry(1, 1);
   const art = [inputPlate(data.images[0]), ...Array(4).fill(null),
-    pooledPlate(data.info.pooled), scoresPlate(data.info, false), scoresPlate(data.info, true)];
+    pooledPlate(data.info.pooled)];
   const plates = art.map((source, i) => {
     if (!source) return null;
     const texture = new THREE.CanvasTexture(source);
@@ -118,10 +112,6 @@ export function createScene(canvas, data) {
 
   const wall = featureWall(data.info,data.images.slice(1,5));
   let screenHeight=1;
-  const grid = art[5].getContext('2d');
-  const top = Math.max(...data.info.probabilities);
-  const winner = data.info.probabilities.indexOf(top);
-  let gridTime = 0;
   let time = 0, qualityRatio = Math.min(devicePixelRatio || 1, 1.5);
   function seek(seconds) {
     time = seconds;
@@ -130,7 +120,7 @@ export function createScene(canvas, data) {
     const values = {
       asMix: f.as, slMix: f.sl, frontMix: returning ? 1 - f.gather : f.flatten,
       turn: -.28 + .30 * Math.sin(f.t * Math.PI / 6), scatter: f.drift,
-      returning, gather: f.gather, opacity: returning ? f.release : 1 - f.input,
+      lettering: f.lettering * (1 - f.gather), gather: f.gather, opacity: 1 - f.input + f.recall,
     };
     for (const [name, value] of Object.entries(values)) uniforms[name].value = value;
     const settled = [Math.max(0,1-3*f.as)*(1-f.drift), Math.max(0,3*f.as-2)*Math.max(0,1-3*f.sl), Math.max(0,3*f.sl-2)*(1-f.input)];
@@ -141,15 +131,10 @@ export function createScene(canvas, data) {
       mesh.material.uniforms.angle.value=values.turn*(1-values.frontMix);
     });
     cloud.visible = values.opacity > .001;
-    if (f.pool > 0 && f.bars !== gridTime) {
-      pooledPlate(data.info.pooled, grid, f.bars, top, winner);
-      plates[5].material.map.needsUpdate = true;
-      gridTime = f.bars;
-    }
-    const cuts = [f.input, ...f.block, f.pool, f.bars, f.answer, f.release];
+    const cuts = [f.input, ...f.block, f.pool, f.recall];
     plates.forEach((mesh, i) => {
       if (!mesh) return;
-      mesh.material.opacity = i === 5 ? f.pool * (1 - Math.pow(f.bars, 12)) : cuts[i] * (1 - cuts[i+1]);
+      mesh.material.opacity = cuts[i] * (1 - cuts[i+1]);
       mesh.visible = mesh.material.opacity > .001;
       // The input and first filter share the same centre on entering the stack.
       mesh.position.x = (i > 0 && i < 5 ? .05 * (1 - cuts[i]) : 0);

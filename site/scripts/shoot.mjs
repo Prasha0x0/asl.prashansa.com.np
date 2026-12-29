@@ -6,6 +6,7 @@ import { presets, routeName, routes, selected, site, themes, withBrowser } from 
 
 const { values } = parseArgs({
   options: {
+    out: { type: 'string' },
     route: { type: 'string' },
     preset: { type: 'string' },
     theme: { type: 'string' },
@@ -16,7 +17,7 @@ const steps = Number(values.steps ?? 0);
 if (values.steps !== undefined && (!Number.isInteger(steps) || steps < 2 || steps > 60)) {
   throw Error('Choose 2 to 60 scroll steps, or omit --steps for full pages.');
 }
-const out = join(site, 'reports', 'shoot');
+const out = values.out ?? join(site, 'reports', 'shoot');
 await mkdir(out, { recursive: true });
 const tiles = [];
 

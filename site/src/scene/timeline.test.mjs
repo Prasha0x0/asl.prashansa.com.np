@@ -24,3 +24,12 @@ test('the L holds and flattens before its four blocks, averages and scores', () 
   assert.equal(frame(20).answer, 1);
   assert.equal(frame(23.5).gather, 1);
 });
+
+test('the same points return as the photographed L, form the type, then gather into A', () => {
+  assert.equal(frame(17.7).recall, 0);
+  assert.equal(frame(18.38).recall, 1);
+  assert.equal(frame(18.38).lettering, 0);
+  assert.equal(frame(20).lettering, 1);
+  assert.equal(frame(20).gather, 0);
+  assert.equal(frame(23.5).gather, 1);
+});
