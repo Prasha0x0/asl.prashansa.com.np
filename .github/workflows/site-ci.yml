@@ -1,0 +1,64 @@
+name: Static site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      lighthouse:
+        description: Run Lighthouse on indexable pages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  WRANGLER_SEND_METRICS: 'false'
+defaults:
+  run:
+    working-directory: site
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    outputs:
+      routes: ${{ steps.matrix.outputs.routes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: matrix
+        run: node --input-type=module -e "import {routes} from './site.config.mjs'; console.log('routes='+JSON.stringify([...routes,'/404']))" >> "$GITHUB_OUTPUT"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/asl-site
+      - run: npm run verify
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - run: uv sync --project .. --locked --python 3.12
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: PYTHON=../.venv/bin/python npm run check-lab
+  audit:
+    needs: pages
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        route: ${{ fromJSON(needs.pages.outputs.routes) }}
+        preset: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/asl-site
+      - run: npm run build
+      - env:
+          ROUTE: ${{ matrix.route }}
+          PRESET: ${{ matrix.preset }}
+          LIGHTHOUSE: ${{ inputs.lighthouse }}
+        run: |
+          npm run audit -- --route="$ROUTE" --preset="$PRESET"
+          if [ "$LIGHTHOUSE" = true ] && [ "$ROUTE" != /404 ]; then
+            npm run audit -- --route="$ROUTE" --preset="$PRESET" --only=lighthouse
+          fi
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-${{ strategy.job-index }}
+          path: site/reports/

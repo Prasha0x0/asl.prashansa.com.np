@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapWall from '../../components/MapWall.astro';
+import HeldHands from '../../components/HeldHands.astro';
+import CropTable from '../../components/CropTable.astro';
+import HistoryTable from '../../components/HistoryTable.astro';
+import {held,fresh,original,detectors,history} from '../../data/evidence';
+import config from '../../../site.config.mjs';
+---
+<Base title="Paper"><article class="editorial"><section><p class="eyebrow">Research note · Prashansa Tuladhar</p><h1>Reading across hands</h1><p class="lead">I tested how much of a letter classifier’s success travels from a familiar hand to a new one.</p><a class="button-link screen-only" href="/paper/asl.pdf">Download the paper (PDF)</a>
+<h2>From crop to score</h2><p>I square the detected box, add 20% padding and clip it to the frame. MyArch receives a 128 × 128 RGB crop with ImageNet channel normalisation. Each block uses a convolution, batch normalisation and a rectifier, which sets negative responses to zero. The first three blocks halve the spatial dimensions by max pooling.</p><MapWall/>
+<p>In the fourth block I average each of the 128 response maps. A linear layer combines these values into 36 raw scores called logits. Softmax turns those scores into probabilities across the digits and letters. In live use I average eight probability vectors and show a question mark when the strongest average is below 0.5.</p></section>
+<section class="essay-section print-part"><p class="eyebrow">Experiment 1 · Public crops</p><h2>The split matters</h2><p>The dataset holds bursts of near-identical pictures from five hands. The original notebooks randomly split the images, so a test picture can closely resemble a training picture. Even on the same protocol, MyArch recorded 88.89% in one run and 86.24% in another.</p><HistoryTable/>
+<p>A fresh fit using the notebook protocol gave {fresh.random_split.correct}/{fresh.random_split.total} ({fresh.random_split.percent.toFixed(1)}%). For the saved original MyArch checkpoint I recovered {original.top1}/{original.n} first choices and {original.top3}/{original.n} top-three choices. I evaluated only that checkpoint on the original random split. All the adapted checkpoints used the entire public set during training.</p><h3>Leave one hand out</h3><p>I made five new fits, training each on four hands for ten epochs and keeping the checkpoint with the strongest validation score. The fifth hand was reserved for the test. The pooled result was {held.correct}/{held.total} ({held.pooled_pct.toFixed(2)}%). Giving each hand equal weight yields {held.mean_hand_pct.toFixed(2)}%.</p><HeldHands/></section>
+<section class="essay-section print-part"><p class="eyebrow">Experiment 2 · Separate photographs</p><h2>One person in a room</h2><p>I took and labelled the photographs. The training scripts keep these photos out. The fine-tuning logs are unavailable. I measured all 36 output classes on 51 crops with letter targets and used Wilson intervals to show the uncertainty from a small sample.</p><CropTable/>
+<p>The fine-tuned network confused J with S, M with S and N with M. The ResNet checkpoint read every crop correctly in both full and half precision. Its lower interval bound is still about 93%. These photos cannot establish a rate across people and rooms.</p>
+<h3>Finding the hand</h3><p>The original detector reached {history.detector.map50} mAP at 0.5 overlap on {history.detector.n} photos of one person. Here mean average precision (mAP) summarises precision and recall as the confidence threshold changes. A predicted box matches when its intersection with the reference box covers at least half their combined area. In live use the detector sometimes selected a face. On {detectors.positives} synthetic hand scenes, the landmark box met 0.5 overlap on {detectors.landmarks.hits_iou50} and the project detector on {detectors.yolo.hits_iou50}. Neither fired on the {detectors.negatives} empty or drawn-face controls. The landmark expansion was calibrated on pasted silhouettes.</p>
+<p>A historical 26-letter classifier scored {history.letter_only_classifier.accuracy_pct}% on 52 crops. Its weights were lost. The lab uses the fine-tuned 36-class MyArch from the live script.</p>
+<h3>Reproduction</h3><p>The <a href={config.repo+'/tree/main/results'}>measurement files</a> give the counts, splits and export comparisons. The <a href={config.links.colab}>notebook</a> trains on the CC0 <a href={config.links.data}>American Sign Language Dataset</a>. Movement in J and Z and the rest of a signed conversation lie outside this still-image task.</p></section></article></Base>
+
+<style>
+  @media screen {
+    .print-part {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 48rem;
+    }
+  }
+</style>

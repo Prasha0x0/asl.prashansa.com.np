@@ -1,0 +1,9 @@
+---
+import { readFile } from 'node:fs/promises';
+import { labMarkup } from './markup.mjs';
+const load = async (name: string) => JSON.parse(await readFile('public/lab/'+name+'.json','utf8'));
+const [gallery,poses] = await Promise.all([load('gallery'),load('poses')]);
+---
+<link rel="stylesheet" href="/lab/lab.css" />
+<Fragment set:html={labMarkup(gallery,poses)} />
+<script is:inline type="module" src="/lab/lab.mjs"></script>

@@ -1,0 +1,4 @@
+---
+import {held} from '../data/evidence';
+---
+<figure aria-label="Accuracy on each held-out hand">{held.hand_pct.map((score,i)=><div class="fold-row"><span class="fold-hand"><img src={'/figures/hand-'+(i+1)+'.webp'} width="48" height="48" loading="lazy" alt=""/> Hand {i+1}</span><svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><rect width={score} height="12"/></svg><span>{score.toFixed(2)}%</span></div>)}<figcaption>Each bar runs from 0 to 100%. Each fit sees four hands during training and the fifth only at test time.</figcaption></figure>

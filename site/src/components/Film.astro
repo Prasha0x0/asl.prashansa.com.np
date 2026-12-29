@@ -1,0 +1,33 @@
+---
+import config from '../../site.config.mjs';
+import '../styles/film.css';
+import measurements from '../scene/assets/film.json';
+const {film} = config;
+const ranked = measurements.probabilities.map((p,i)=>({p,letter:measurements.classes[i].toUpperCase()})).sort((a,b)=>b.p-a.p);
+const scores = ranked.slice(0,3).map(({p,letter},i)=>letter+' '+(p*100).toFixed(i===0?2:3)+'%').join(', ');
+---
+<section id="film" aria-labelledby="film-title" tabindex="0">
+<div class="film-screen">
+  <div class="film-art" aria-hidden="true">
+    <picture class="film-poster"><source media="(max-width: 639px)" srcset="/film/refined/tall.webp"/><img src="/film/refined/wide.webp" width="1200" height="750" alt="" fetchpriority="high"/></picture>
+    <div class="film-stills"></div>
+    <span class="block-label" hidden></span>
+    <span class="pose-label">A</span>
+  </div>
+  <div class="film-copy"><p class="eyebrow">American manual alphabet</p><h1 id="film-title"><span>The shape</span><br/><span>of a letter.</span></h1>
+    {film.chapters.map((c,i)=><div class="film-cue" hidden={i!==0}><p>{c.id === 'answer' ? 'Training example. '+scores+'.' : c.detail}</p></div>)}
+    <a class="film-door" href="/lab/">Try it with your hand <span aria-hidden="true">↗</span></a>
+  </div>
+<div class="transport">
+  <button type="button" data-play aria-label="Pause film">Pause</button>
+  <div class="scrub"><label for="film-time">Film position</label>
+  <input type="range" id="film-time" min="0" max={film.duration} step=".01" value="0" aria-valuetext={'0 seconds, '+film.chapters[0].label}/>
+  <div class="marks" aria-hidden="true">{film.chapters.map(c=><span data-time={c.start}></span>)}</div></div>
+  <a href="#film-transcript" data-read-film>Read the film</a>
+  <output for="film-time">{film.chapters[0].label}</output>
+  {config.pages.story && <a href="#story">Story ↓</a>}
+</div>
+</div>
+<details class="transcript" id="film-transcript"><summary>Read the film</summary>{film.chapters.map(c=><section><h2>{c.title}</h2><p>{c.detail} {c.reading} {c.id === 'answer' && scores+'.'}</p></section>)}</details>
+</section>
+<script>import '../scripts/film';</script>

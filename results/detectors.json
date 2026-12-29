@@ -1,0 +1,24 @@
+{
+  "calibration_detected": 12,
+  "calibration_hands": 12,
+  "expansion": 1.2,
+  "reference": "Known pasted foreground extent",
+  "positives": 24,
+  "negatives": 24,
+  "face_only": 12,
+  "yolo": {
+    "detected_hand_frames": 18,
+    "hits_iou50": 16,
+    "mean_iou_all_hand_frames": 0.6362348317647265,
+    "false_positive_no_hand": 0,
+    "false_positive_face_only": 0
+  },
+  "landmarks": {
+    "detected_hand_frames": 22,
+    "hits_iou50": 22,
+    "mean_iou_all_hand_frames": 0.739779351193743,
+    "false_positive_no_hand": 0,
+    "false_positive_face_only": 0
+  },
+  "chromium": "161.0.8219.4"
+}

@@ -1,0 +1,22 @@
+{
+  "held_hand": 5,
+  "train": 1774,
+  "validation": 381,
+  "test": 360,
+  "correct": 271,
+  "validation_correct": [
+    61,
+    62,
+    22,
+    175,
+    40,
+    274,
+    311,
+    330,
+    346,
+    351
+  ],
+  "seed": 0,
+  "epochs": 10,
+  "workers": 0
+}

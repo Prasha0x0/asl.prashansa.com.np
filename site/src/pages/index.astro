@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import CropGrid from '../components/CropGrid.astro';
+import Film from '../components/Film.astro';
+import HandStrip from '../components/HandStrip.astro';
+import HeldHands from '../components/HeldHands.astro';
+import MapWall from '../components/MapWall.astro';
+import HistoryTable from '../components/HistoryTable.astro';
+import {held, fresh, own, publicSet} from '../data/evidence';
+---
+<Base><Film/><article class="editorial" id="story">
+<section aria-labelledby="photo-result"><p class="eyebrow">The separate photo test</p><div class="split"><h2 id="photo-result">From {own.MyArch.top1} to {own.MyArch_finetuned.top1} of {own.MyArch.n} letters</h2><div><p class="lead">On my own hand, the original classifier missed every letter. It chose a digit {own.MyArch.wrong_digit} times. After fine-tuning, the same architecture read {own.MyArch_finetuned.top1} of those crops correctly.</p><p>These photos came from one person, mostly in one room. The training scripts keep them out. <a href="/paper/">Read the method and intervals</a>.</p></div></div><CropGrid/></section>
+<section class="essay-section"><p class="eyebrow">The public hand tests</p>
+<div class="split"><div><span class="measure">{fresh.random_split.percent.toFixed(1)}%</span><h3>A familiar hand</h3><p>In a fresh notebook run, MyArch read {fresh.random_split.correct} of {fresh.random_split.total} test images correctly. The random split puts near-identical frames from the same hand on both sides.</p></div>
+<div><span class="measure">{held.pooled_pct.toFixed(1)}%</span><h3>A hand left out</h3><p>Across five new fits, each hand appeared in the test set only when the network had trained on the other four. The pooled score counts each picture once.</p></div></div>
+<HeldHands/></section>
+<section class="essay-section"><div class="split"><div><p class="eyebrow">Reading a hand</p><h2>Where does the L go?</h2></div><p class="lead">I can recognise the angle between a thumb and an index finger at a glance. To follow how my classifier arrives at L, I kept the crop fixed and took a reading after each of its four blocks.</p></div>
+<MapWall/></section>
+<section class="essay-section"><div class="split"><h2>Five hands fill an alphabet.</h2><div><p>The public set has {publicSet.unique.toLocaleString('en-US')} pictures. A burst of five can show almost the same pose five times. I also photographed and labelled my own hand, with the camera and the room becoming part of the problem.</p><p>Try covering the wrists in the strip below. The letter stays familiar even as the outline of each hand changes.</p></div></div><HandStrip/></section>
+<section class="essay-section"><div class="split"><h2>A small model at camera speed</h2><p>I wanted the picture to change as I moved. MyArch took 3.5 milliseconds per crop in the original CPU run. The larger networks read more of the test images correctly, with a longer wait for each answer.</p></div><HistoryTable/></section>
+<section class="essay-section split"><h2>A still has limits.</h2><div><p>O can look like zero. J and Z have a path through the air, and one frame loses that path. A manual alphabet is one small part of ASL. Reading a single letter leaves out the movement, expression and grammar of a signed conversation.</p><p>Choose a sample to see the model’s five leading answers, or try your own hand on your device.</p><a class="button-link" href="/lab/">Open the hand lab →</a></div></section>
+</article></Base>

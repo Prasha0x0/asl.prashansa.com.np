@@ -1,0 +1,21 @@
+---
+import {own} from '../data/evidence';
+const readings = [
+  {title:'Before fine-tuning', result:own.MyArch},
+  {title:'After fine-tuning', result:own.MyArch_finetuned},
+];
+---
+<figure class="crop-comparison">
+  {readings.map(({title,result}) => <div>
+    <h3>{title}</h3><p>{result.top1} correct · {result.n-result.top1} missed</p>
+    <div class="crop-counts">{Object.entries(result.actual).flatMap(([letter,total]) => {
+      const errors=Object.entries(result.errors).filter(([pair])=>pair.startsWith(letter+' to '));
+      const misses=errors.flatMap(([key,count])=>Array<string>(count).fill(key.slice(-1)));
+      return [...Array<string>(total-misses.length).fill(letter),...misses].map(answer=>
+        <span class:list={['crop-cell',{miss:answer!==letter}]} title={letter.toUpperCase()+' read as '+answer.toUpperCase()}>
+          <small>{letter.toUpperCase()}</small><b>{answer.toUpperCase()}</b><i>{answer===letter?'✓':'×'}</i>
+        </span>);
+    })}</div>
+  </div>)}
+  <figcaption>Read each square from top to bottom: labelled letter, then model answer. A cross marks a miss. The squares count responses for each letter. Their order within a letter does not identify a photograph.</figcaption>
+</figure>

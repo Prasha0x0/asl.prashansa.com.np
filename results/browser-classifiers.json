@@ -1,0 +1,19 @@
+{
+  "MyArch": {
+    "same_argmax": true,
+    "max_abs_difference": 0.00000286102294921875
+  },
+  "MyArch_finetuned": {
+    "same_argmax": true,
+    "max_abs_difference": 0.0000152587890625
+  },
+  "MyArch_v2": {
+    "same_argmax": true,
+    "max_abs_difference": 0.0000095367431640625
+  },
+  "ResNet18_v2": {
+    "same_argmax": true,
+    "max_abs_difference": 7.152557373046875e-7
+  },
+  "chromium": "161.0.8219.4"
+}

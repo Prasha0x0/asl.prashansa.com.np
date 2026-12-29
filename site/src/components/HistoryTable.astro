@@ -1,0 +1,7 @@
+---
+import {history} from '../data/evidence';
+const params:Record<string,string>={MyArch:'0.102 M',ResNet18:'11.195 M'};
+---
+<div class="table-wrap"><table class="ledger"><caption>Notebook comparison on 378 randomly selected test pictures. All five hands also appear in training.</caption>
+<thead><tr><th>Architecture</th><th>Accuracy</th><th>CPU per crop</th><th>Parameters¹</th></tr></thead>
+<tbody>{Object.entries(history.random_split.models).map(([name,r])=><tr><th scope="row">{name}</th><td>{r.accuracy_pct.toFixed(2)}%</td><td>{r.cpu_batch_one_ms.toFixed(1)} ms</td><td>{params[name]??'Unrecorded'}</td></tr>)}</tbody></table></div><p class="source">¹ Counts for the two architectures whose definitions survive. Timings describe a batch of one on the notebook CPU.</p>

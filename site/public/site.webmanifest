@@ -1,0 +1,15 @@
+{
+  "name": "ASL letters",
+  "short_name": "ASL letters",
+  "description": "Follow one handshape through a small image classifier, then test what it reads when the hand changes.",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#f4efe6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

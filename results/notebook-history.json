@@ -1,0 +1,16 @@
+{
+  "source": "Transcribed from the original classification and detection notebook text outputs. These are historical measurements.",
+  "random_split": {
+    "n": 378,
+    "seed": 0,
+    "models": {
+      "VGG16": {"accuracy_pct": 98.68, "cpu_batch_one_ms": 189.0},
+      "ResNet18": {"accuracy_pct": 98.68, "cpu_batch_one_ms": 31.8},
+      "AlexNet": {"accuracy_pct": 95.50, "cpu_batch_one_ms": 18.2},
+      "MyArch": {"accuracy_pct": 88.89, "cpu_batch_one_ms": 3.5, "other_run_pct": 86.24}
+    }
+  },
+  "myarch_random_five_fold_pct": {"mean": 87.25, "standard_deviation": 1.12},
+  "detector": {"people": 1, "n": 52, "precision": 0.978, "recall": 1.0, "map50": 0.995, "map50_95": 0.923},
+  "letter_only_classifier": {"classes": 26, "n": 52, "accuracy_pct": 96.15, "weights_available": false}
+}

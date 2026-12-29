@@ -1,0 +1,36 @@
+{
+  "source": "Sequential execution of all notebook cells in a fresh Python process on CPU; fold jobs used independent processes.",
+  "public_images": 2515,
+  "random_split": {
+    "correct": 331,
+    "total": 378,
+    "percent": 87.56613756613757
+  },
+  "held_hands": [
+    {
+      "held_hand": 1,
+      "correct": 703,
+      "total": 900
+    },
+    {
+      "held_hand": 2,
+      "correct": 702,
+      "total": 895
+    },
+    {
+      "held_hand": 3,
+      "correct": 135,
+      "total": 180
+    },
+    {
+      "held_hand": 4,
+      "correct": 151,
+      "total": 180
+    },
+    {
+      "held_hand": 5,
+      "correct": 271,
+      "total": 360
+    }
+  ]
+}

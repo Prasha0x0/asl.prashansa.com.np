@@ -1,0 +1,13 @@
+{
+  "jpeg_members": 5030,
+  "unique": 2515,
+  "matched_local": true,
+  "sorted_manifest_sha256": "3669b4a0d4d8078c6b6717a1bdccc0b643831cbdab6651367a27cfc758d783d1",
+  "images_per_hand": {
+    "hand1": 900,
+    "hand2": 895,
+    "hand3": 180,
+    "hand4": 180,
+    "hand5": 360
+  }
+}

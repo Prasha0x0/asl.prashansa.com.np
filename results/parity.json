@@ -1,0 +1,45 @@
+{
+  "MyArch": {
+    "pictures": 48,
+    "same_argmax": 48,
+    "max_abs_difference": 7.62939453125e-06,
+    "bytes": 411019,
+    "sha256": "112712db1ab855daa7c4d868e0baf4559c106a9f2f5d6aa9fbeadcc32f3afd7a"
+  },
+  "MyArch_finetuned": {
+    "pictures": 48,
+    "same_argmax": 48,
+    "max_abs_difference": 9.5367431640625e-06,
+    "bytes": 411019,
+    "sha256": "b338ae21b6e1a8e4361509fa43f1934b6b106e918c1bf1abebf8ec2ea8cd6970"
+  },
+  "MyArch_v2": {
+    "pictures": 48,
+    "same_argmax": 48,
+    "max_abs_difference": 2.288818359375e-05,
+    "bytes": 411019,
+    "sha256": "9f284a8dfb32b144991b511380ce418754c2749bdc0d4a846299d95c9ed8ab46"
+  },
+  "ResNet18_v2_float32": {
+    "pictures": 48,
+    "same_argmax": 48,
+    "max_abs_difference": 6.67572021484375e-06,
+    "bytes": 44770627,
+    "sha256": "c5db4177899c725a7d011c3bce7bd4fcb7fcb23ad6768c368e8fc19efc175888"
+  },
+  "ResNet18_v2": {
+    "pictures": 48,
+    "same_argmax": 48,
+    "max_abs_difference": 0.0060272216796875,
+    "bytes": 22393728,
+    "sha256": "4cbacd6dea6cb2dfb67f759ba56f488b2e20114c2053a7ec2a71269ed7a61594"
+  },
+  "hand-detector": {
+    "pictures": 48,
+    "same_argmax": 48,
+    "max_abs_difference": 0.000732421875,
+    "bytes": 12756720,
+    "sha256": "0db927a838ac4af48d903b413a851827a7d2700286e58b8a055912de12d2e3c4",
+    "min_iou_best_box_above_threshold": 0.9999988675117493
+  }
+}

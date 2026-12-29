@@ -1,0 +1,58 @@
+@font-face{font-family:Lab Manrope;src:url(/fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Lab Newsreader;src:url(/fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+.lab-page{margin:0;background:#f4eee4}
+.asl-lab{--paper:#f4eee4;--ink:#211d19;--line:#81776b;--answer:#a23622;color:var(--ink);background:var(--paper);color-scheme:light;font:400 1rem/1.6 'Lab Manrope',sans-serif;margin:auto;padding:clamp(20px,5vw,64px);max-width:1180px;box-sizing:border-box}
+.asl-lab *{box-sizing:border-box}
+.asl-lab [hidden]{display:none!important}
+.asl-lab header p,.asl-lab section>p,.asl-lab figcaption,.asl-lab details{max-width:66ch}
+.asl-lab h1,.asl-lab h2,.asl-lab h3{font-family:'Lab Newsreader',Georgia,serif;font-weight:450;line-height:1.02;margin:.28em 0}
+.asl-lab h1{font-size:clamp(3.15rem,8vw,6.75rem);letter-spacing:-.045em;max-width:12ch}
+.asl-lab h2{font-size:clamp(2.2rem,4.7vw,4.25rem);letter-spacing:-.025em}
+.asl-lab h3{font-size:2rem}
+.asl-lab .lab-intro{border-top:5px double;padding-block:24px 40px}
+.asl-lab section{border-top:4px double var(--line);padding:32px 0 48px}
+.lab-heading span,.lab-kicker,.asl-lab figcaption,.lab-status,.lab-map-labels{font-size:.83rem;letter-spacing:.025em}
+.lab-kicker,.lab-heading span{text-transform:uppercase;font-weight:700;letter-spacing:.13em}
+.lab-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-block:24px 12px}
+.asl-lab label{display:grid;gap:5px;font-weight:650;max-width:100%}
+.asl-lab :is(button,select,input){font:inherit;max-width:100%;min-width:0;accent-color:var(--ink)}
+.asl-lab :is(button,select,input[type=file]){min-height:44px;color:var(--ink);border:1px solid var(--line);border-radius:2px;background:var(--paper);padding:7px 12px}
+.asl-lab button{cursor:pointer}.asl-lab :is(button,select,input):disabled{opacity:.6;cursor:default}
+.asl-lab button[aria-pressed=true],.asl-lab #start:enabled{background:var(--ink);color:var(--paper)}
+.asl-lab :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.asl-lab figure{margin:0;min-width:0}.asl-lab figcaption{padding-block:8px}
+.lab-reading,.lab-pose{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;margin-block:24px}
+.lab-specimen img,.lab-video,.lab-camera canvas,.lab-pose canvas{background:#211d19;width:100%;display:block}
+.lab-specimen img{height:clamp(200px,34vw,364px);object-fit:contain}
+.lab-answers ol{list-style:none;padding:0;margin:0}.lab-answers li{display:grid;grid-template-columns:2ch 1fr 7ch;align-items:center;gap:1ch;border-top:1px solid var(--line);padding-block:6px;font-variant-numeric:tabular-nums}
+.lab-answers li>span{text-align:right}.lab-answers strong,#answer{color:var(--answer)}
+.lab-answers meter{width:100%;height:.7rem;appearance:none;background:transparent}
+.lab-answers meter::-webkit-meter-bar{background:#d7cfc2;border:0}.lab-answers meter::-webkit-meter-optimum-value{background:var(--answer)}.lab-answers meter::-moz-meter-bar{background:var(--answer)}
+.lab-maps>img,.lab-maps>canvas{width:100%;height:auto;image-rendering:pixelated;display:block}
+.lab-map-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.lab-map-labels small{display:block}
+.lab-camera{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:24px}
+.lab-video{position:relative;aspect-ratio:4/3}.lab-video video{width:100%;height:100%;object-fit:contain}.lab-video span{position:absolute;inset:0;display:grid;place-items:center;color:#f4eee4}
+.lab-video .mirrored{transform:scaleX(-1)}#answer{font:450 4rem/1 'Lab Newsreader',serif}.lab-live-answer p{margin:.25em 0}
+.lab-pose canvas{aspect-ratio:10/9;height:auto;touch-action:none;cursor:grab}.lab-pose label{margin-bottom:16px}
+.asl-lab summary{cursor:pointer;font-weight:700;padding:8px 0}.lab-status{padding-left:12px;border-left:2px solid var(--line)}
+@media(prefers-color-scheme:dark){.lab-page{background:#201c18}.asl-lab{--paper:#201c18;--ink:#f4eee4;--line:#a89c8b;--answer:#ff987b;color-scheme:dark}}
+[data-theme=light] .asl-lab{--paper:#f4eee4;--ink:#211d19;--line:#81776b;--answer:#a23622;color-scheme:light}
+[data-theme=dark] .asl-lab{--paper:#201c18;--ink:#f4eee4;--line:#a89c8b;--answer:#ff987b;color-scheme:dark}
+@media(max-width:650px){.lab-reading,.lab-pose{grid-template-columns:minmax(0,1fr)}.lab-camera{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-camera figure:first-child{grid-column:1/-1}.lab-map-labels{font-size:.75rem}.lab-tools label{width:100%}}
+html .asl-lab {--paper:light-dark(#f4efe6,#131112);--ink:light-dark(#251f1c,#f3e7d7);--line:light-dark(#998b7d,#796c60);--answer:light-dark(#9c351e,#ff8566);color-scheme:inherit}
+
+.asl-lab .lab-intro{padding-block:16px 22px}.lab-intro h1{max-width:none}.lab-intro p:last-child{max-width:62ch}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:clamp(16px,3vw,44px);align-items:center}
+.studio-screen{position:relative;display:grid;place-items:center;aspect-ratio:800/460;background:#151314;color:#f5e8d5;overflow:hidden}
+.studio-screen img{width:34%;height:auto;object-fit:contain}.studio-screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.studio-screen figcaption{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;background:#211d19;color:#f5e8d5}
+.studio-controls .lab-tools{margin:8px 0}.studio-controls p{margin:.65em 0}.studio-controls #download{font-size:.85rem}
+.film-tools{display:flex;gap:14px;align-items:center;margin:12px 0}.film-tools label{flex:1;max-width:30rem;font-size:.8rem}
+.sample-wall,.letter-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:5px;margin:12px 0 24px}
+.sample-wall button{position:relative;padding:0;border:2px solid var(--line);overflow:hidden;background:#151314}.sample-wall img{display:block;width:100%;height:auto}
+.sample-wall b{position:absolute;bottom:0;left:0;background:#191716;color:#f7ede0;padding:0 5px}.sample-wall button[aria-pressed=true]{border:3px solid var(--answer)}
+.letter-keys{grid-template-columns:repeat(auto-fit,minmax(42px,1fr))}.letter-keys button{font-family:'Lab Newsreader',serif;font-size:1.5rem}
+.upload-label{width:fit-content}.lab-intro p{margin-bottom:0}
+@media(max-width:700px){.studio-grid{grid-template-columns:1fr}.asl-lab{padding:18px}.asl-lab section{padding-block:20px}.studio-controls .lab-tools{display:inline-flex}.studio-controls p:first-child{margin-top:0}}
+
+.lab-video #box-outline{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none}.lab-video.mirrored :is(canvas,video){transform:scaleX(-1)}

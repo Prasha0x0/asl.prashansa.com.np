@@ -1,0 +1,6 @@
+---
+import {film} from '../data/evidence';
+---
+<figure class="band"><div class="map-wall">{film.blocks.map((b,i)=><div><img src={'/figures/response-'+(i+1)+'.png'} width="128" height="128" loading="lazy" alt={'Response to L in block '+(i+1)+', channel '+(b.ranked[0]+1)}/><span class="plate-name">Block {i+1} · {b.side} × {b.side}</span></div>)}</div>
+<figcaption>One channel from each block on the same L. Every map is enlarged to the same width. Brightness is scaled to that channel’s peak response.</figcaption></figure>
+<style>.map-wall img{image-rendering:pixelated}</style>

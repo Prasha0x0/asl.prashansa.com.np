@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the models or measurements."
+title: "ASL letters across five hands"
+authors:
+  - name: Prasha0x0
+version: 1.0.0
+license: MIT
