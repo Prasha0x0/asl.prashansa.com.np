@@ -54,12 +54,12 @@ The full test checks all 48 browser rankings against the CPU record, local uploa
 
 ## Data and reproducibility
 
-The public gallery has 18 approved hand crops and 30 examples from the CC0 American Sign Language Dataset by Ayush Thakur. The adapted classifier's training script includes all the Kaggle examples. The 51-crop evaluation has separate aggregate records. The approved owner gallery has no per-image training manifest. The gallery is a set of examples, never a test score.
+The public gallery has 18 selected hand crops and 30 examples from the CC0 American Sign Language Dataset by Ayush Thakur. The adapted classifier's training script includes all the Kaggle examples. The 51-crop evaluation has separate aggregate records. The owner gallery has no per-image training manifest. The gallery is a set of examples, never a test score.
 
 The instrumented ONNX file keeps the source weights and logits. It adds the post-ReLU output of each of the four convolutional blocks. For each block the gallery displays the channel with the strongest mean response, scaled by that channel's maximum. The film packs all 240 channels from one inference, normalized per channel. It holds that input and its scores together throughout playback. A new detected frame starts the next film. CPU verification compares the instrumented model to the original on every stored input and checks the recorded probabilities and map pixels.
 
 To regenerate the joint data, run `node scripts/lab/extract-poses.mjs KAGGLE_DIRECTORY STAGED_VENDOR_DIRECTORY ../models/hand_landmarker.task public/lab/poses.json`. The extractor centers each crop on black and records the first complete set of 21 world landmarks per letter or an explicit null. The reader can rotate these estimated 3D positions. Neither J nor Z has a motion trajectory in a still.
 
-To regenerate the gallery, use `python scripts/lab/prepare-samples.py ASL_INPUT_DIRECTORY` with ONNX, ONNX Runtime, NumPy and Pillow. The input directory must contain `public-crops` and `kaggle`. The script selects only the listed approved crops, strips image metadata and saves exact resized model inputs. A visitor's local file and camera frames are processed only in tab memory.
+To regenerate the gallery, use `python scripts/lab/prepare-samples.py ASL_INPUT_DIRECTORY` with ONNX, ONNX Runtime, NumPy and Pillow. The input directory must contain `public-crops` and `kaggle`. The script selects only the listed crops, strips image metadata and saves exact resized model inputs. A visitor's local file and camera frames are processed only in tab memory.
 
 See the repository's DATA.md for attribution and licenses. MediaPipe uses Apache-2.0, ONNX Runtime uses MIT, and the project's YOLOv8n detector uses AGPL-3.0.

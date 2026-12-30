@@ -2,6 +2,8 @@
 
 # ASL letters across five hands
 
+[Live site](https://asl.prashansa.com.np) · [Letter lab](https://asl.prashansa.com.np/lab/) · [All projects](https://wia.prashansa.com.np) · [Portfolio](https://prashansa.com.np)
+
 The original small classifier read **318 of 378** public test pictures correctly. On **51 letter crops from my own photos it missed every letter** and chose a digit 39 times. Fine-tuning brought the same architecture to 46 of 51. Those two tests ask different questions. The public set contains bursts of almost identical pictures from just five hands. The random split puts examples of the same hands on both sides. [Random split](results/random-split.json) · [Owner crop measurements](results/own-crops.json)
 
 ## Try it

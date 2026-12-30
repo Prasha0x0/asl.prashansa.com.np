@@ -6,7 +6,7 @@ The README picture shows L from the first hand in that public dataset. The synth
 
 I took and labeled the separate set of photos used for detector training and the crop evaluation. The crop evaluation includes 51 letter examples from one person, mostly in one room. It covers 26 letters and has no digit targets. Only aggregate counts are distributed. Full photos, labels that identify individual examples, private crops, room backgrounds, raw checkpoints and fine-tuning logs are absent. The training scripts keep these photos out of the training sets. The fine-tuning runs have no surviving logs to verify their execution.
 
-The gallery contains 18 approved owner crops. No per-image training manifest links those gallery crops to the separate evaluation. Their training status is unverified.
+The gallery contains 18 selected owner crops. No per-image training manifest links those gallery crops to the separate evaluation. Their training status is unverified.
 
 The base MyArch used the training portion of the random split. The three adapted models used all the Kaggle hands. The composite training script places a public hand on a patch sampled from an owner's training photo. Accuracy on the public set would mix training and test examples for those models.
 
